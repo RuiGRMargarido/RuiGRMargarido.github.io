@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title> Rui Margarido | Engineer </title>
   <meta name="description" content="Rui Margarido, Software Engineer with 11 years of mechanical engineering experience. A hybrid profile bridging industrial systems and software: .NET, Java, Angular, Docker, CI/CD, Industry 4.0.">
-  <meta name="keywords" content=".NET, C#, Java, REST API, Docker, CI/CD, GitHub Actions, Angular, TypeScript, SQL Server, Azure, DevOps, Industry 4.0, IIoT, SCADA, MES, OT Security, Lean, Kaizen, KPI, Production Management, Mechanical Engineering, Computer Engineering, Software Engineering, Backend, Cloud, Linux">
+  <meta name="keywords" content=".NET, C#, Java, Spring Boot, REST API, Docker, CI/CD, GitHub Actions, Angular, React, TypeScript, SQL Server, Azure, DevOps, Industry 4.0, IIoT, SCADA, MES, OT Security, Lean, Kaizen, KPI, Production Management, Mechanical Engineering, Computer Engineering, Software Engineering, Backend, Cloud, Linux">
   <meta name="author" content="Rui Margarido">
   <link rel="canonical" href="https://ruigrmargarido.github.io/">
   <meta property="og:type" content="website">
@@ -123,6 +123,18 @@
   <ol class="timeline">
 
     <li class="timeline-now"><span class="timeline-now-label">Now</span></li>
+
+    <li class="timeline-item soft right ongoing">
+      <div class="timeline-node" data-icon="project">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16 3 12l5-4M16 8l5 4-5 4M14 5l-4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <a class="timeline-card" href="#proj-rodada">
+        <span class="timeline-eyebrow">Project Started</span>
+        <span class="timeline-date">10/2026 <span class="ongoing-pill soft">Ongoing</span></span>
+        <h3>Rodada: Craft Beer Reservations</h3>
+        <p>Production and reservations app for a craft beer community, on the web and Android, live since October 2026.</p>
+      </a>
+    </li>
 
     <li class="timeline-item soft left ongoing">
       <div class="timeline-node" data-icon="project">
@@ -455,6 +467,11 @@
   <div class="software-projects">
 
     <div class="projects-index">
+      <a class="index-card" href="#proj-rodada">
+        <h3>Rodada: Craft Beer Reservations</h3>
+        <p class="index-teaser">Production and reservations app for a craft beer community, on the web and Android, live since October 2026.</p>
+        <div class="index-tags"><span>Spring Boot</span><span>React</span><span>React Native</span><span class="more">+30</span></div>
+      </a>
       <a class="index-card" href="#proj-homelab">
         <span class="project-tag">Infrastructure</span>
         <h3>Homelab Infrastructure</h3>
@@ -527,6 +544,60 @@
     <p class="projects-divider">full case studies below</p>
 
     <div class="projects-deep-dive">
+
+      <article class="project-item" id="proj-rodada">
+        <div class="project-details">
+          <h3>Personal Project: Rodada, Craft Beer Production and Reservations</h3>
+          <p>Ongoing personal project, live since October 2026 for a small craft beer community. Brewers keep recipes, ingredient stock and batches; members join by invitation and approval, follow the beers that are coming and pre-reserve them, and the pre-reservations decide how big each batch is. It runs as a business in pretend money: every batch is costed and priced, every delivery is charged together with the deposit on its returnable bottles, and each member has a ledger of simulated payments, so the economics can be tried out before any real money moves. The brewing side is where both halves of my background meet: alcohol by volume, bitterness, colour, priming sugar and recipe scaling come from a calculator whose formulas are documented with worked examples, and those same examples are its tests.</p>
+          <p>The backend is Java 25 and Spring Boot 4, built as a modular monolith with Spring Modulith: seven modules, one per bounded context of the domain model, each hexagonal inside and talking to the others only through integration events delivered after commit, or through a small public API. ArchUnit enforces the layers, Spring Modulith the module boundaries, and the component diagram is generated from the code, so it cannot drift from it. Data lives in PostgreSQL, under 78 Flyway migrations. The backend writes its own OpenAPI contract while the tests run, and the TypeScript client generated from it is shared by the React web app and the Android app, built with Expo, which also receives push notifications.</p>
+          <p>Requirements come first: 31 use cases with acceptance criteria, and each criterion is named in the test that proves it, across JUnit with Testcontainers on the backend, Vitest on the web and Jest on the app. 128 decision records keep the reasoning, with the alternatives compared, so a choice can be revisited without arguing it again from scratch. Every merge to main builds the images and publishes them to the GitHub Container Registry; a release then installs on a VPS, over SSH, only the parts that changed, the server, the Android app or both. The database is dumped every night, encrypted, and pulled into my homelab, where a restore was checked table by table against the source.</p>
+          <a class="doc-link" href="https://cerveja.smargarido.com" target="_blank" rel="noopener">&#127760; Live app: cerveja.smargarido.com (members join by invitation)</a>
+          <div class="project-skills">
+            <h4>Skills Used</h4>
+            <ul class="skills-list">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>Spring Modulith</li>
+              <li>Spring Security</li>
+              <li>Spring Data JPA / Hibernate</li>
+              <li>PostgreSQL</li>
+              <li>Flyway</li>
+              <li>REST API</li>
+              <li>OpenAPI</li>
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Vite</li>
+              <li>TanStack Query</li>
+              <li>React Native</li>
+              <li>Expo</li>
+              <li>Push Notifications</li>
+              <li>Modular Monolith</li>
+              <li>Hexagonal Architecture</li>
+              <li>Domain-Driven Design</li>
+              <li>Event-Driven Architecture</li>
+              <li>JUnit</li>
+              <li>Testcontainers</li>
+              <li>ArchUnit</li>
+              <li>Vitest</li>
+              <li>Jest</li>
+              <li>Docker / Docker Compose</li>
+              <li>GitHub Actions</li>
+              <li>CI/CD</li>
+              <li>Caddy</li>
+              <li>Linux</li>
+              <li>Requirements Engineering</li>
+              <li>Architecture Decision Records</li>
+              <li>Git</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="project-figure">
+          <div class="project-diagram">
+            <img src="assets/rodada-web-and-android.png" alt="Two screens of Rodada. On the left, the brewers' web app shows the Amber Ale recipe: a glass drawn in the beer's colour, 27 EBC, 5.1 percent alcohol, 14 IBU, original and final gravity, the estimated cost and the list of ingredients. On the right, the Android app shows a member's reservations: a running total in euros and two pre-reservations waiting for the allocation, an Irish Dry Stout and the Amber Ale, each with its deadline and the units it can still change.">
+          </div>
+          <figcaption class="diagram-caption">A recipe in the brewers' web app, where colour, alcohol, bitterness and cost are calculated from the ingredients and the gravities, and a member's reservations in the Android app. Captured from a local run with fictitious members.</figcaption>
+        </figure>
+      </article>
 
       <article class="project-item" id="proj-homelab">
         <div class="project-details">
