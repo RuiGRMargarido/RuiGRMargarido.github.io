@@ -470,7 +470,7 @@
       <a class="index-card" href="#proj-rodada">
         <h3>Rodada: Craft Beer Reservations</h3>
         <p class="index-teaser">Production and reservations app for a craft beer community, on the web and Android, live since October 2026.</p>
-        <div class="index-tags"><span>Spring Boot</span><span>React</span><span>React Native</span><span class="more">+30</span></div>
+        <div class="index-tags"><span>Spring Boot</span><span>React</span><span>React Native</span><span class="more">+31</span></div>
       </a>
       <a class="index-card" href="#proj-homelab">
         <span class="project-tag">Infrastructure</span>
@@ -548,9 +548,9 @@
       <article class="project-item" id="proj-rodada">
         <div class="project-details">
           <h3>Personal Project: Rodada, Craft Beer Production and Reservations</h3>
-          <p>Ongoing personal project, live since October 2026 for a small craft beer community. Brewers keep recipes, ingredient stock and batches; members join by invitation and approval, follow the beers that are coming and pre-reserve them, and the pre-reservations decide how big each batch is. It runs as a business in pretend money: every batch is costed and priced, every delivery is charged together with the deposit on its returnable bottles, and each member has a ledger of simulated payments, so the economics can be tried out before any real money moves. The brewing side is where both halves of my background meet: alcohol by volume, bitterness, colour, priming sugar and recipe scaling come from a calculator whose formulas are documented with worked examples, and those same examples are its tests.</p>
-          <p>The backend is Java 25 and Spring Boot 4, built as a modular monolith with Spring Modulith: seven modules, one per bounded context of the domain model, each hexagonal inside and talking to the others only through integration events delivered after commit, or through a small public API. ArchUnit enforces the layers, Spring Modulith the module boundaries, and the component diagram is generated from the code, so it cannot drift from it. Data lives in PostgreSQL, under 78 Flyway migrations. The backend writes its own OpenAPI contract while the tests run, and the TypeScript client generated from it is shared by the React web app and the Android app, built with Expo, which also receives push notifications.</p>
-          <p>Requirements come first: 31 use cases with acceptance criteria, and each criterion is named in the test that proves it, across JUnit with Testcontainers on the backend, Vitest on the web and Jest on the app. 128 decision records keep the reasoning, with the alternatives compared, so a choice can be revisited without arguing it again from scratch. Every merge to main builds the images and publishes them to the GitHub Container Registry; a release then installs on a VPS, over SSH, only the parts that changed, the server, the Android app or both. The database is dumped every night, encrypted, and pulled into my homelab, where a restore was checked table by table against the source.</p>
+          <p>Ongoing personal project, live since October 2026 for a small craft beer community. Brewers keep recipes, ingredient stock and batches; members join by invitation and approval, follow the beers that are coming and pre-reserve them, and the pre-reservations decide how big each batch is. Every batch is costed and priced, and each member has a ledger that records deliveries, the deposit on returnable bottles and payments. The brewing side is where both halves of my background meet: alcohol by volume, bitterness, colour, priming sugar and recipe scaling come from a calculator whose formulas are documented with worked examples, and those same examples are its tests.</p>
+          <p>The backend is Java 25 and Spring Boot 4, a modular monolith built with Spring Modulith: seven modules, one per bounded context, each hexagonal inside and talking to the others only through events delivered after commit or a small public API. ArchUnit enforces the layers, Spring Modulith the boundaries, and the component diagram is generated from the code. Data lives in PostgreSQL, under 78 Flyway migrations. The backend writes its own OpenAPI contract while the tests run, and the TypeScript client generated from it is shared by the React web app and the Android app, built with Expo, which also receives push notifications.</p>
+          <p>It is the first app I built entirely with AI coding agents, and my work went into the method that directs them. Every agent reads the same instruction file; each task is a GitHub issue that scripts carry from branch to merge; a written plan comes before the code; and open questions come back to me instead of being decided by the agent. Code I did not type still has to be code I understand, so the requirements lead: 31 use cases, each acceptance criterion named in the test that proves it, 128 decision records that compare the alternatives, and a guide to the Spring concepts the code relies on. Every merge publishes the images to the GitHub Container Registry, a release installs on a VPS only the parts that changed, and the database is backed up every night, encrypted, into my homelab.</p>
           <a class="doc-link" href="https://cerveja.smargarido.com" target="_blank" rel="noopener">&#127760; Live app: cerveja.smargarido.com (members join by invitation)</a>
           <div class="project-skills">
             <h4>Skills Used</h4>
@@ -587,6 +587,7 @@
               <li>Linux</li>
               <li>Requirements Engineering</li>
               <li>Architecture Decision Records</li>
+              <li>AI Coding Agents</li>
               <li>Git</li>
             </ul>
           </div>
