@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- No em dash (`—`) in visible copy.
+- No em dash (U+2014) in visible copy.
 - Every job, project, link, PDF, video and skill tag on today's page stays (spec section 3).
 - No project counts, no "fourteen", no 01 to 14 numbering (spec section 2, anti-goals).
 - Section ids `about`, `projects`, `experience`; case ids `proj-*` and `exp-*` unchanged; `#journey` removed (spec 5.1).
@@ -52,7 +52,7 @@
   - `trackbar_fits`: after scrolling to `#proj-homelab` + 200px, `.tbar` right edge within the viewport, its chip reads `2026` and its title `Homelab Infrastructure`; when height > 500, `.tbar` top is between nav bottom + 4 and + 14; when height 500 or less, its computed position is not `sticky`.
   - `deep_link_offset`: load `<url>#proj-homelab`; the case `h3` top is below the nav bottom and below the track bar bottom (height > 500).
   - `scroll_spy` (1440x900 and 390x844): after scrolling to `#experience` + 200px, the Mechanical nav link has class `on` and the others do not.
-  - `no_counts`: visible text matches neither `/\b(14|fourteen)\b\s+(software\s+)?projects/i` nor contains `—`; no element with class `num` inside `.case`.
+  - `no_counts`: visible text matches neither `/\b(14|fourteen)\b\s+(software\s+)?projects/i` nor contains U+2014; no element with class `num` inside `.case`.
   - `tap_targets`: every visible `a`/`button` not inside `p`, `.prose`, `svg` or a figure note is at least 44px tall.
   - At 1440x900 only: `focus_tooltip` (focus the first hero chart mark, expect a visible `.tipbox.on`), `facade_swap` (click the first `.yt`, expect an `iframe` whose `src` contains `youtube-nocookie.com/embed/`), `reduced_motion` (emulate `prefers-reduced-motion: reduce`, reload, expect the pause button text `Play the stars`).
 
@@ -114,7 +114,7 @@ Expected: PASS for every check at every size.
 - Modify: `CLAUDE.md` (Architecture, mobile notes; spec section 7)
 
 - [ ] **Step 1:** Rewrite the section order, replace the Journey and projects-index paragraphs with the timeline and track-bar rules, update the mobile notes (nav links at every width, two rows at 640px and below, no `nav-break`), mention `tools/audit-content.py` and `tools/check-layout.mjs` under Commands.
-- [ ] **Step 2:** `grep -c "—" CLAUDE.md` unchanged from before the edit (existing ones only), and no mention of `#journey`, `.index-card` or `+N` left.
+- [ ] **Step 2:** the count of U+2014 in `CLAUDE.md` unchanged from before the edit (existing ones only), and no mention of `#journey`, `.index-card` or `+N` left.
 - [ ] **Step 3: Commit** `Atualiza o CLAUDE.md para a nova estrutura (#42)`.
 
 ### Task 5: Final verification
