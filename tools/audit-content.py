@@ -10,6 +10,12 @@ import re
 import sys
 from html.parser import HTMLParser
 
+# Link icons the redesign swapped for SVGs: the old image counts as kept when its replacement is on the page.
+REPLACED = {
+    "Bitbucket-Logo-Atlassian-3001725101.png": 'src="assets/icons/bitbucket.svg"',
+    "GitHub-Logo-3821918866.png": 'href="#icon-github"',
+    "free-linkedin-logo.png": 'src="assets/icons/linkedin.svg"',
+}
 YT = re.compile(r"(?:youtube(?:-nocookie)?\.com/embed/|youtu\.be/|i\.ytimg\.com/vi/)([A-Za-z0-9_-]{11})")
 
 
@@ -75,6 +81,7 @@ def collect(path):
 
 def main(old_path, new_path):
     old, new = collect(old_path), collect(new_path)
+    new_text = open(new_path, encoding="utf-8").read()
     problems = []
     for cid in sorted(old.cases - new.cases):
         problems.append(f"missing case: {cid}")
@@ -87,6 +94,8 @@ def main(old_path, new_path):
     for vid in sorted(old.videos - new.videos):
         problems.append(f"missing video: {vid}")
     for src in sorted(old.images - new.images):
+        if src in REPLACED and REPLACED[src] in new_text:
+            continue
         problems.append(f"missing image: {src}")
     for p in problems:
         print(p)
