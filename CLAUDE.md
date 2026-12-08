@@ -8,7 +8,7 @@ This is the single source of truth. `AGENTS.md` is a pointer to this file, so th
 
 Rui Margarido's personal portfolio site (`RuiGRMargarido.github.io`): a static HTML/CSS/vanilla-JS single-page site, no framework.
 
-He is a Mechanical Engineer who managed the mesh factory at Baptista e Irmão SA for seven years (04/2018 to 08/2025) **while** taking a Software Engineering degree at ISEP (2023, concluded 2026). The two tracks ran in parallel, not in sequence, and that concurrency is the central story the site is built to communicate. The Journey timeline exists specifically to make it visible.
+He is a Mechanical Engineer who managed the mesh factory at Baptista e Irmão SA for seven years (04/2018 to 08/2025) **while** taking a Software Engineering degree at ISEP (2023, concluded 2026). The two tracks ran in parallel, not in sequence, and that concurrency is the central story the site is built to communicate. The hero chart (two bars that overlap from 2023 to 2025) and the two track timelines exist specifically to make it visible.
 
 ## Commands
 
@@ -18,7 +18,14 @@ npm start       # webpack-dev-server on http://localhost:8080, live-reload
 npm run build   # webpack production build into dist/
 ```
 
-There is no test suite (`npm test` is a placeholder that exits non-zero) and no lint config.
+There is no test suite (`npm test` is a placeholder that exits non-zero) and no lint config. Two verification tools under `tools/` stand in for one:
+
+```bash
+python tools/audit-content.py <old.html> index.html     # reports any case, skill chip, link, video or image the new page lost
+node tools/check-layout.mjs http://127.0.0.1:8092/      # headless Chrome at 13 screen sizes: overflow, nav, track bar, deep links, tap targets...
+```
+
+Serve the repo first (`python -m http.server 8092`) for `check-layout.mjs`; it needs Chrome (override the path with `CHROME`). Run the audit against `git show main:index.html` before any large markup change, and both tools before committing.
 
 **Important:** GitHub Pages serves `index.html` and `styles.css` directly from the repository root of the `main` branch. There is no build step in the deployment path. `webpack`/`dist/` exist in the repo but are not what gets published; `npm start` is only a convenience for local preview, and is required for embedded YouTube videos to actually load, since they refuse to embed under a `file://` origin.
 
@@ -30,23 +37,27 @@ Everything lives in two files at the repo root: `index.html` and `styles.css`. A
 
 Section order in `index.html`:
 
-`header#home` (hero) → `nav#navbar` (sticky) → `#about` → `#journey` → `#projects` → `#experience` → `footer`
+`header#home` (hero) → `nav#navbar` (sticky) → `#about` → `#projects` (Software track) → `#experience` (Mechanical track) → `footer`
 
-- **`#journey`** is an alternating vertical timeline, newest first, under a `Now` marker. Each `li.timeline-item` carries `soft` (software track) or `mech` (mechanical track) plus `left`/`right`, and **the `left`/`right` classes must strictly alternate down the list**. Inserting an entry in the middle means flipping every entry below it; inserting at the top only works without flipping if the new entry takes the opposite side of the current first one. Ongoing entries get `.ongoing` on the `li` and an `.ongoing-pill` next to the date. Cards deep-link into `#projects` / `#experience`.
-- **`#projects`** has two parts: `.projects-index`, a compact scannable grid of `.index-card` links (title, one-line teaser, 2 to 3 skill chips plus a `+N` counter), and below it `.projects-deep-dive`, the full case-study `article.project-item` cards in the same order. **The `+N` counter must equal the deep-dive skill count minus the chips shown**, so it needs updating whenever skills change. This split replaced a manual two-column pairing that left uneven gaps, because card heights vary a lot.
+Each track section is a heading, a timeline, a sticky track bar and the full case studies (`.cases > article.case`, ids `proj-*` in `#projects`, `exp-*` in `#experience`).
+
+- **Timelines** (`ol.tl.soft#software-timeline`, `ol.tl.mech#mechanical-timeline`) place every entry by date, newest first, grouped under a year (software) or a period (mechanical), with no numbering. Each project entry is one `a.row[data-y]` link to its case study: a thumbnail, the date label, the short title in `b` and the one-line teaser. Thumbnail source, in order: the case's first figure (SVGs shown whole with `contain`, photos cropped with `cover`), else its first video's YouTube thumbnail, else its first facts-strip number set in type. Milestones (degree started and finished, leaving a job, certifications) are `li.ms` rows in the track colour, linked when they have a target. Ongoing work carries `<span class="ongoing-pill">Ongoing</span>` after the date (today: Rodada, Homelab, This Portfolio Website); remove it when a project ends.
+- **Track bar** (`.tbar.soft` / `.tbar.mech`) sticks under the nav while that track's cases are on screen. Its script reads everything from the timeline: the year chip is the matching row's `data-y` and the title is its `b`, so a new case needs its timeline row or the bar falls back to the case's `h3`. Prev/next buttons step through the cases; "Timeline ↑" returns to the timeline.
+- **Case studies** keep all their content (facts strip, prose, status, links, "Skills used" chips in `ul.chips`, figures, videos). Videos are click-to-play facades (`button.yt[data-id]`) that swap in a `youtube-nocookie.com` iframe on click; add new videos the same way, never as eager iframes.
 - **`#experience`** holds the full-depth mechanical engineering roles (BIL, LWC Metal, Jamarcol), each with logo, dates, description, skills and embedded videos.
 
-The hero includes a `<canvas id="constellation-canvas">` particle-network animation (vanilla JS, no library) that respects `prefers-reduced-motion` and pauses its `requestAnimationFrame` loop via `IntersectionObserver` when scrolled out of view.
+The hero includes a `<canvas id="sky">` star-field animation (vanilla JS, no library) with a visible "Pause the stars" button; it starts paused under `prefers-reduced-motion` and stops its `requestAnimationFrame` loop via `IntersectionObserver` when scrolled out of view. Below it, an SVG chart of the two careers; each mark links to its section and shows a tooltip on hover and on keyboard focus.
 
-Design tokens live at the top of `styles.css` as CSS custom properties: `--paper`, `--ink`, `--copper` (mechanical track), `--teal` (software track), `--font-display` (Lora) and `--font-body` (Inter). This is the "Constellation" design; see git history for prior rejected directions.
+Design tokens live at the top of `styles.css` as CSS custom properties: `--paper`, `--ink`, `--navy` (hero), `--copper` (mechanical track), `--teal` (software track), their `-ink` and `-wash` variants, `--font-display` (Lora) and `--font-body` (Inter). Small copper text uses `--copper-ink` (#8a4a12): `--copper` on white is only 4.15:1. The hero chart draws on the dark panel with `#d6843f` and `#2fa797`, a pair checked for colour-blind separation. The file is grouped by section (Tokens, Base, Hero, Nav, About, Timeline, Track bar, Cases, Footer) with every media query at the end, in the order 1100px, 900px, 640px wide, then 600px and 500px tall, then reduced motion. See git history and `docs/superpowers/specs/` for the design and the directions rejected before it.
 
 `assets/` holds the linked PDFs and the homelab network diagram (SVG).
 
 ### Things that have bitten before
 
-- **Cascade order.** `styles.css` is one long file with no layers. A rule added near the top loses to an equally specific rule further down. Overrides intended to win must go later in the file, or carry higher specificity. The `#projects .skills-list li` rule in particular needs `#projects` in any override.
-- **Mobile.** Justified body text leaves large ragged gaps at phone widths and is switched to left-aligned under 640px. The nav uses an invisible `li.nav-break` to force a consistent wrap point, because otherwise the break lands differently at 375px and 414px. Wide content (the network diagram) pans horizontally inside its own container rather than shrinking; the page body must never scroll sideways.
-- **Verify in a browser, at both desktop and 375px, before committing.** Several regressions here were invisible in the diff.
+- **Cascade order.** `styles.css` is one long file with no layers. A rule added near the top loses to an equally specific rule further down, and the media queries all sit at the end, so they beat base rules of equal specificity. Give an override higher specificity rather than relying on where it lands. Example: the timeline rows are `a.row.role`, so `.role .logo` (meant for the case headers) matches them too, and the timeline thumbnail rule has to be `.row .th.logo` to win.
+- **Mobile.** Body text is left-aligned everywhere (justified text left ragged gaps on phones). The nav keeps its three chapter links at every width: one row above 640px, and at 640px and below a second row of full-width 44px tabs under the name and icons. The track bar sits under that taller nav (`top: 106px`), and `scroll-margin-top` on cases clears nav plus bar (about 150px, 184px on phones; 80px at heights of 500px and below, where the bar stops sticking). Wide content (the hero chart) pans horizontally inside its own container rather than shrinking; the page body must never scroll sideways.
+- **Every `img` needs its intrinsic `width` and `height`.** A lazy image without them has no height until it loads; four case figures loading during the chapter nav's smooth scroll once pushed the target section more than a screen down. `check-layout.mjs` catches it with `nav_click`.
+- **Verify in a browser, at both desktop and 375px, before committing.** Several regressions here were invisible in the diff. `tools/check-layout.mjs` covers the screen-size matrix but not how things look.
 
 ### Content completeness constraint
 
