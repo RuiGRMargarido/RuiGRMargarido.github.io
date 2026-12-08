@@ -29,8 +29,12 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 76px;
+}
+
+/* added by script after load: the jump to a #fragment on arrival stays instant */
+html.smooth {
+  scroll-behavior: smooth;
 }
 
 body {

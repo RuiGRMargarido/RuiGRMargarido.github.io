@@ -96,6 +96,20 @@ for (const [w, h] of SIZES) {
     const bb=innerHeight>500?bar.getBoundingClientRect().bottom:nav;
     return [top>=nav&&top>=bb-1&&top<innerHeight, 'h3 '+Math.round(top)+' nav '+Math.round(nav)+' bar '+Math.round(bb)];})()`);
   report("deep_link_offset", size, dl?.[0], dl?.[1] ?? dl?.error);
+  // chapter nav from the top of the page: the smooth scroll must still land on the section (images reserve their space)
+  await open(w, h);
+  const nc = await ev(`(async()=>{document.querySelector('#navbar .links a[href="#experience"]').click();await new Promise(r=>setTimeout(r,3500));
+    const top=document.querySelector('#experience h2').getBoundingClientRect().top,nav=document.querySelector('#navbar').getBoundingClientRect().bottom;
+    return [top>=nav&&top<innerHeight*.6, 'h2 '+Math.round(top)+' nav '+Math.round(nav)];})()`);
+  report("nav_click", size, nc?.[0], nc?.[1] ?? nc?.error);
+  // section deep links: the section heading lands below the sticky nav, on screen
+  for (const id of ["experience", "about"]) {
+    await open(w, h, "#" + id);
+    const sl = await ev(`(()=>{const t=document.querySelector('#${id} h2');if(!t)return [false,'no #${id} h2'];
+      const top=t.getBoundingClientRect().top,nav=document.querySelector('#navbar').getBoundingClientRect().bottom;
+      return [top>=nav&&top<innerHeight*.6, 'h2 '+Math.round(top)+' nav '+Math.round(nav)];})()`);
+    report(`deep_link_${id}`, size, sl?.[0], sl?.[1] ?? sl?.error);
+  }
 }
 
 // behaviour checks at the reference desktop size
